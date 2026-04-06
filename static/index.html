@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroGaze: Dyslexia Detection</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <header>
+            <div class="logo">
+                <span class="pulse"></span>
+                <h1>NEUROGAZE</h1>
+            </div>
+            <div class="status">System Online | Model: RF Accuracy 92.9%</div>
+        </header>
+        
+        <main>
+            <!-- LEFT PANEL: Video & Reading text -->
+            <div class="panel glass camera-panel">
+                <div class="panel-header">LIVE TRACKING TELEMETRY</div>
+                <div class="video-container">
+                    <img id="videoStream" src="/video_feed" alt="Camera Feed">
+                    <div id="readingPrompt" class="hidden">
+                        <p>The quick brown fox jumps over the lazy dog. Slowly read this paragraph from left to right as you naturally would. Remember to move your eyes across every single word to ensure that the tracking software picks up your pupil movements accurately. Once reaching the end of the line, swiftly move your eyes back to the left side.</p>
+                    </div>
+                </div>
+                <div class="controls">
+                    <button class="btn btn-primary" id="startBtn">START 30s TEST</button>
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL: Data & Diagnosis -->
+            <div class="right-column">
+                
+                <div class="panel glass result-panel">
+                    <div class="panel-header">DIAGNOSIS ENGINE</div>
+                    <div class="upload-zone" id="uploadZone">
+                        <input type="file" id="fileInput" accept=".pkl" hidden>
+                        <p>Drag & Drop `.pkl` Patient Data<br><span>Or click to upload to simulate Dyslexic cases</span></p>
+                    </div>
+                    
+                    <div class="verdict-ring hidden" id="verdictRing">
+                        <svg viewBox="0 0 36 36" class="circular-chart">
+                            <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path class="circle" id="confidenceCircle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <text x="18" y="20.35" class="percentage" id="confidenceText">0%</text>
+                        </svg>
+                        <h2 id="diagnosisText">Awaiting Data...</h2>
+                    </div>
+                    
+                    <div class="features-grid hidden" id="featuresGrid">
+                        <div class="feat-box"><span class="feat-val" id="f-fix">0</span><span class="feat-lbl">Fixations</span></div>
+                        <div class="feat-box"><span class="feat-val" id="f-sac">0</span><span class="feat-lbl">Saccades</span></div>
+                        <div class="feat-box"><span class="feat-val" id="f-reg">0</span><span class="feat-lbl">Regressions</span></div>
+                        <div class="feat-box"><span class="feat-val" id="f-dur">0</span><span class="feat-lbl">Avg Fix (ms)</span></div>
+                    </div>
+                    
+                    <button class="btn btn-outline hidden" id="printReportBtn" onclick="window.print()">PRINT MEDICAL REPORT</button>
+                    <button class="btn btn-secondary hidden" id="replayBtn">START GAZE REPLAY</button>
+
+                </div>
+
+                <div class="panel glass chart-panel">
+                    <div class="panel-header">GAZE VELOCITY GRAPH</div>
+                    <div class="chart-wrapper">
+                        <canvas id="gazeChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+        
+        <!-- GAZE REPLAY MODAL -->
+        <div id="replayModal" class="modal hidden">
+            <div class="modal-content glass">
+                <span class="close-btn" id="closeReplay">&times;</span>
+                <h2 style="margin-bottom:20px;color:var(--primary-cyan);">VIRTUAL DYSLEXIA SIMULATOR</h2>
+                <div class="replay-reading-box">
+                    <div class="replay-dot" id="replayDot"></div>
+                    <p id="replayText">The quick brown fox jumps over the lazy dog. Slowly read this paragraph from left to right as you naturally would. Remember to move your eyes across every single word to ensure that the tracking software picks up your pupil movements accurately. Once reaching the end of the line, swiftly move your eyes back to the left side.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

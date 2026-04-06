@@ -1,0 +1,44 @@
+# ── Virtual Environments ──────────────────────────────────────
+venv/
+env/
+.env
+.venv/
+
+# ── Python Cache ──────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# ── Generated Model & Data Files (created by pipeline scripts) ─
+dyslexia_model.pkl
+feature_columns.pkl
+gaze_session.pkl
+extracted_features.pkl
+dyslexic_sample.pkl
+processed_dataset.csv
+
+# ── Raw Dataset (large, not for public repos) ─────────────────
+data/
+
+# ── Large Binary / Archive Files ─────────────────────────────
+*.zip
+*.tar.gz
+*.rar
+
+# ── Fixation Heatmap Images (auto-generated) ─────────────────
+fixation_images/
+
+# ── Region of Interest Assets ────────────────────────────────
+rois/
+
+# ── IDE & Editor ─────────────────────────────────────────────
+.vscode/
+.idea/
+*.suo
+*.user
+
+# ── OS Noise ─────────────────────────────────────────────────
+.DS_Store
+desktop.ini
+Thumbs.db
